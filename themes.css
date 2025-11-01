@@ -1,0 +1,254 @@
+/* css/themes.css */
+/* Global Themes */
+.classic-theme {
+    --primary-color: #4f6dff;
+    --secondary-color: #6c5ce7;
+    --accent-color: #a29bfe;
+    --background-color: #f8f9fa;
+    --surface-color: #ffffff;
+    --text-primary: #2d3436;
+    --text-secondary: #636e72;
+    --success-color: #00b894;
+    --warning-color: #fdcb6e;
+    --error-color: #e17055;
+}
+
+.galaxy-theme {
+    --primary-color: #6c5ce7;
+    --secondary-color: #a29bfe;
+    --accent-color: #fd79a8;
+    --background-color: #0c0c2d;
+    --surface-color: #1a1a3d;
+    --text-primary: #ffffff;
+    --text-secondary: #b0b0ff;
+    --success-color: #00cec9;
+    --warning-color: #fdcb6e;
+    --error-color: #ff7675;
+}
+
+.nature-theme {
+    --primary-color: #00b894;
+    --secondary-color: #00a085;
+    --accent-color: #55efc4;
+    --background-color: #f1f8e9;
+    --surface-color: #ffffff;
+    --text-primary: #1b5e20;
+    --text-secondary: #4caf50;
+    --success-color: #00b894;
+    --warning-color: #fdcb6e;
+    --error-color: #ff7675;
+}
+
+.neon-theme {
+    --primary-color: #ff00ff;
+    --secondary-color: #00ffff;
+    --accent-color: #ffff00;
+    --background-color: #0a0a0a;
+    --surface-color: #1a1a1a;
+    --text-primary: #ffffff;
+    --text-secondary: #cccccc;
+    --success-color: #00ff00;
+    --warning-color: #ffff00;
+    --error-color: #ff0000;
+}
+
+/* Subject Themes */
+.math-theme {
+    --primary-color: #e74c3c;
+    --secondary-color: #c0392b;
+    --accent-color: #e67e22;
+    --background-color: #fdf2f2;
+    --surface-color: #ffffff;
+    --text-primary: #2c3e50;
+    --text-secondary: #7f8c8d;
+}
+
+.science-theme {
+    --primary-color: #3498db;
+    --secondary-color: #2980b9;
+    --accent-color: #1abc9c;
+    --background-color: #f0f8ff;
+    --surface-color: #ffffff;
+    --text-primary: #2c3e50;
+    --text-secondary: #7f8c8d;
+}
+
+.english-theme {
+    --primary-color: #9b59b6;
+    --secondary-color: #8e44ad;
+    --accent-color: #e84393;
+    --background-color: #f9f0ff;
+    --surface-color: #ffffff;
+    --text-primary: #2c3e50;
+    --text-secondary: #7f8c8d;
+}
+
+.history-theme {
+    --primary-color: #d35400;
+    --secondary-color: #e67e22;
+    --accent-color: #f39c12;
+    --background-color: #fff8f0;
+    --surface-color: #ffffff;
+    --text-primary: #2c3e50;
+    --text-secondary: #7f8c8d;
+}
+
+.geography-theme {
+    --primary-color: #27ae60;
+    --secondary-color: #2ecc71;
+    --accent-color: #1abc9c;
+    --background-color: #f0fff4;
+    --surface-color: #ffffff;
+    --text-primary: #2c3e50;
+    --text-secondary: #7f8c8d;
+}
+
+.biology-theme {
+    --primary-color: #16a085;
+    --secondary-color: #1abc9c;
+    --accent-color: #2ecc71;
+    --background-color: #f0fff8;
+    --surface-color: #ffffff;
+    --text-primary: #2c3e50;
+    --text-secondary: #7f8c8d;
+}
+
+.art-theme {
+    --primary-color: #e84393;
+    --secondary-color: #fd79a8;
+    --accent-color: #fab1a0;
+    --background-color: #fff0f5;
+    --surface-color: #ffffff;
+    --text-primary: #2c3e50;
+    --text-secondary: #7f8c8d;
+}
+
+.music-theme {
+    --primary-color: #e17055;
+    --secondary-color: #fdcb6e;
+    --accent-color: #ffeaa7;
+    --background-color: #fffaf0;
+    --surface-color: #ffffff;
+    --text-primary: #2c3e50;
+    --text-secondary: #7f8c8d;
+}
+
+.coding-theme {
+    --primary-color: #0984e3;
+    --secondary-color: #74b9ff;
+    --accent-color: #00cec9;
+    --background-color: #f0f8ff;
+    --surface-color: #ffffff;
+    --text-primary: #2c3e50;
+    --text-secondary: #7f8c8d;
+}
+
+.astronomy-theme {
+    --primary-color: #6c5ce7;
+    --secondary-color: #a29bfe;
+    --accent-color: #fd79a8;
+    --background-color: #0c0c2d;
+    --surface-color: #1a1a3d;
+    --text-primary: #ffffff;
+    --text-secondary: #b0b0ff;
+}
+
+.literature-theme {
+    --primary-color: #8b4513;
+    --secondary-color: #a0522d;
+    --accent-color: #cd853f;
+    --background-color: #fff8dc;
+    --surface-color: #ffffff;
+    --text-primary: #2c3e50;
+    --text-secondary: #7f8c8d;
+}
+
+.robotics-theme {
+    --primary-color: #636e72;
+    --secondary-color: #b2bec3;
+    --accent-color: #dfe6e9;
+    --background-color: #2d3436;
+    --surface-color: #636e72;
+    --text-primary: #ffffff;
+    --text-secondary: #b2bec3;
+}
+
+.chemistry-theme {
+    --primary-color: #e67e22;
+    --secondary-color: #f39c12;
+    --accent-color: #f1c40f;
+    --background-color: #fffaf0;
+    --surface-color: #ffffff;
+    --text-primary: #2c3e50;
+    --text-secondary: #7f8c8d;
+}
+
+.physics-theme {
+    --primary-color: #34495e;
+    --secondary-color: #2c3e50;
+    --accent-color: #7f8c8d;
+    --background-color: #ecf0f1;
+    --surface-color: #ffffff;
+    --text-primary: #2c3e50;
+    --text-secondary: #7f8c8d;
+}
+
+.economics-theme {
+    --primary-color: #f39c12;
+    --secondary-color: #e67e22;
+    --accent-color: #d35400;
+    --background-color: #fffaf0;
+    --surface-color: #ffffff;
+    --text-primary: #2c3e50;
+    --text-secondary: #7f8c8d;
+}
+
+.psychology-theme {
+    --primary-color: #9b59b6;
+    --secondary-color: #8e44ad;
+    --accent-color: #e84393;
+    --background-color: #f9f0ff;
+    --surface-color: #ffffff;
+    --text-primary: #2c3e50;
+    --text-secondary: #7f8c8d;
+}
+
+.architecture-theme {
+    --primary-color: #7f8c8d;
+    --secondary-color: #95a5a6;
+    --accent-color: #bdc3c7;
+    --background-color: #f8f9fa;
+    --surface-color: #ffffff;
+    --text-primary: #2c3e50;
+    --text-secondary: #7f8c8d;
+}
+
+.space-exploration-theme {
+    --primary-color: #0984e3;
+    --secondary-color: #00cec9;
+    --accent-color: #81ecec;
+    --background-color: #000033;
+    --surface-color: #001a4d;
+    --text-primary: #ffffff;
+    --text-secondary: #b0e0e6;
+}
+
+.environment-theme {
+    --primary-color: #00b894;
+    --secondary-color: #00a085;
+    --accent-color: #55efc4;
+    --background-color: #f0fff4;
+    --surface-color: #ffffff;
+    --text-primary: #1b5e20;
+    --text-secondary: #4caf50;
+}
+
+.ai-future-tech-theme {
+    --primary-color: #00cec9;
+    --secondary-color: #81ecec;
+    --accent-color: #dfe6e9;
+    --background-color: #0a0a0a;
+    --surface-color: #1a1a1a;
+    --text-primary: #ffffff;
+    --text-secondary: #00cec9;
+}

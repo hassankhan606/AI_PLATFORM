@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduAI - Your AI Learning Companion</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/drawing.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanta/0.5.24/vanta.birds.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+    
+    <!-- API Configuration -->
+    <script src="js/config.js"></script>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader">
+            <div class="eduai-logo">
+                <i class="fas fa-robot"></i>
+                <span>EduAI</span>
+            </div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+            <p>Loading your AI learning companion...</p>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app" class="app-container hidden">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-robot"></i>
+                    <h1>EduAI</h1>
+                </div>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <div class="sidebar-content">
+                <!-- Profile Section -->
+                <div class="sidebar-section profile-section">
+                    <div class="user-avatar">
+                        <img id="user-avatar" src="assets/images/default-avatar.png" alt="User Avatar">
+                        <button id="avatar-upload" class="avatar-upload-btn">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                    </div>
+                    <div class="user-info">
+                        <h2 id="username">Student</h2>
+                        <p id="user-age">Age: --</p>
+                    </div>
+                </div>
+                
+                <!-- Navigation Menu -->
+                <nav class="sidebar-nav">
+                    <ul>
+                        <li>
+                            <a href="#" class="nav-item active" data-section="chat">
+                                <i class="fas fa-comments"></i>
+                                <span>AI Chat</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-item" data-section="todo">
+                                <i class="fas fa-tasks"></i>
+                                <span>To-Do List</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-item" data-section="drawing">
+                                <i class="fas fa-palette"></i>
+                                <span>Drawing Board</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-item" data-section="imagegen">
+                                <i class="fas fa-image"></i>
+                                <span>Image Creator</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-item" data-section="story">
+                                <i class="fas fa-book-open"></i>
+                                <span>Story Maker</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-item" data-section="funfacts">
+                                <i class="fas fa-lightbulb"></i>
+                                <span>Fun Facts</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-item" data-section="news">
+                                <i class="fas fa-newspaper"></i>
+                                <span>News Hub</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-item" data-section="quiz">
+                                <i class="fas fa-question-circle"></i>
+                                <span>Random Quiz</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-item" data-section="settings">
+                                <i class="fas fa-cog"></i>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+                
+                <!-- Theme Selector -->
+                <div class="theme-selector">
+                    <h3>Current Theme</h3>
+                    <div id="current-theme" class="current-theme">
+                        <span class="theme-name">Classic</span>
+                        <div class="theme-colors">
+                            <span class="color-dot" style="background-color: #4f6dff;"></span>
+                            <span class="color-dot" style="background-color: #6c5ce7;"></span>
+                            <span class="color-dot" style="background-color: #a29bfe;"></span>
+                        </div>
+                    </div>
+                    <button id="theme-toggle" class="theme-toggle-btn">
+                        <i class="fas fa-palette"></i> Change Theme
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Logout Button -->
+            <div class="sidebar-footer">
+                <button id="logout-btn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main id="main-content" class="main-content">
+            <!-- Chat Section -->
+            <section id="chat-section" class="content-section active">
+                <div class="chat-header">
+                    <h2>AI Learning Companion</h2>
+                    <div class="chat-actions">
+                        <button id="voice-toggle" class="voice-btn">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <button id="export-chat" class="export-btn">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                        <button id="clear-chat" class="clear-btn">
+                            <i class="fas fa-trash"></i> Clear
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="chat-container" class="chat-container">
+                    <div class="welcome-message">
+                        <div class="eduai-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="welcome-text">
+                            <h3>Hello! I'm EduAI, your learning companion</h3>
+                            <p>I can help you with homework, answer questions, create stories, and much more. What would you like to learn today?</p>
+                            <div class="quick-actions">
+                                <button class="quick-btn" data-prompt="Help me with math homework">Math Help</button>
+                                <button class="quick-btn" data-prompt="Tell me a science fact">Science Facts</button>
+                                <button class="quick-btn" data-prompt="Create a story about space">Story Time</button>
+                                <button class="quick-btn" data-prompt="Quiz me on history">Take a Quiz</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input-container">
+                    <div class="input-wrapper">
+                        <textarea id="chat-input" placeholder="Ask me anything... (Press Ctrl+K to focus)" rows="1"></textarea>
+                        <button id="send-message" class="send-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="input-actions">
+                        <button id="attach-file" class="action-btn" title="Attach File">
+                            <i class="fas fa-paperclip"></i>
+                        </button>
+                        <button id="emoji-picker" class="action-btn" title="Add Emoji">
+                            <i class="fas fa-smile"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- To-Do Section -->
+            <section id="todo-section" class="content-section">
+                <div class="section-header">
+                    <h2>To-Do List</h2>
+                    <p>Manage your learning tasks and goals</p>
+                </div>
+                
+                <div class="section-content">
+                    <div class="todo-container">
+                        <div class="todo-input-container">
+                            <input type="text" id="todo-input" placeholder="Add a new task (e.g., 'Complete math homework')...">
+                            <button id="add-todo" class="btn-primary">
+                                <i class="fas fa-plus"></i> Add Task
+                            </button>
+                        </div>
+                        
+                        <div class="todo-filters">
+                            <button class="filter-btn active" data-filter="all">All Tasks</button>
+                            <button class="filter-btn" data-filter="active">Active</button>
+                            <button class="filter-btn" data-filter="completed">Completed</button>
+                        </div>
+                        
+                        <div class="todo-list" id="todo-list">
+                            <div class="empty-state">
+                                <i class="fas fa-clipboard-list"></i>
+                                <h3>No tasks yet</h3>
+                                <p>Add your first task to get started!</p>
+                            </div>
+                        </div>
+                        
+                        <div class="todo-stats">
+                            <span id="todo-count">0 tasks</span>
+                            <button id="clear-completed" class="btn-secondary">Clear Completed</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Drawing Section -->
+            <section id="drawing-section" class="content-section">
+                <div class="section-header">
+                    <h2>Drawing Board</h2>
+                    <p>Create amazing artwork</p>
+                </div>
+                
+                <div class="section-content">
+                    <div class="drawing-container">
+                        <div class="drawing-toolbar">
+                            <button class="drawing-btn active" data-tool="brush">
+                                <i class="fas fa-paint-brush"></i> Brush
+                            </button>
+                            <button class="drawing-btn" data-tool="eraser">
+                                <i class="fas fa-eraser"></i> Eraser
+                            </button>
+                            <input type="color" id="drawing-color" value="#000000">
+                            <button class="btn-secondary" id="clear-canvas">
+                                <i class="fas fa-trash"></i> Clear
+                            </button>
+                        </div>
+                        
+                        <div class="canvas-container">
+                            <canvas id="drawing-canvas" width="800" height="500"></canvas>
+                        </div>
+                        
+                        <div class="drawing-actions">
+                            <button class="btn-primary" id="save-drawing">
+                                <i class="fas fa-save"></i> Save Drawing
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Image Generation Section -->
+            <section id="imagegen-section" class="content-section">
+                <div class="section-header">
+                    <h2>Image Creator</h2>
+                    <p>Generate amazing images using AI</p>
+                </div>
+                
+                <div class="section-content">
+                    <div class="imagegen-container">
+                        <div class="imagegen-tabs">
+                            <button class="imagegen-tab active" data-tab="generate">
+                                <i class="fas fa-robot"></i> AI Generate
+                            </button>
+                            <button class="imagegen-tab" data-tab="gallery">
+                                <i class="fas fa-images"></i> Sample Gallery
+                            </button>
+                        </div>
+                        
+                        <div class="tab-content">
+                            <!-- Generate Tab -->
+                            <div class="tab-pane active" id="generate-tab">
+                                <div class="prompt-input">
+                                    <label for="image-prompt">Describe what you want to create:</label>
+                                    <textarea id="image-prompt" placeholder="A majestic dragon flying over a medieval castle at sunset..." rows="3"></textarea>
+                                    <div class="prompt-suggestions">
+                                        <span>Try:</span>
+                                        <button class="suggestion-btn" data-prompt="A friendly robot teaching children in a colorful classroom">Robot Teacher</button>
+                                        <button class="suggestion-btn" data-prompt="A magical forest with glowing plants and fairies">Magic Forest</button>
+                                        <button class="suggestion-btn" data-prompt="A spaceship landing on an alien planet with two moons">Alien Planet</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="style-options">
+                                    <h4>Style Options</h4>
+                                    <div class="style-buttons">
+                                        <button class="style-btn active" data-style="realistic">Realistic</button>
+                                        <button class="style-btn" data-style="cartoon">Cartoon</button>
+                                        <button class="style-btn" data-style="painting">Painting</button>
+                                        <button class="style-btn" data-style="fantasy">Fantasy</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="generate-actions">
+                                    <button id="generate-image" class="btn-primary">
+                                        <i class="fas fa-magic"></i> Generate Image
+                                    </button>
+                                    <button id="clear-prompt" class="btn-secondary">
+                                        <i class="fas fa-eraser"></i> Clear
+                                    </button>
+                                </div>
+                                
+                                <div class="generation-results">
+                                    <div class="loading-generation hidden">
+                                        <div class="loading-dots">
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                        </div>
+                                        <p>Creating your image... This may take a moment.</p>
+                                    </div>
+                                    
+                                    <div class="generated-images" id="generated-images">
+                                        <div class="no-images">
+                                            <i class="fas fa-image"></i>
+                                            <h3>No images generated yet</h3>
+                                            <p>Your generated images will appear here</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Gallery Tab -->
+                            <div class="tab-pane" id="gallery-tab">
+                                <div class="gallery-categories">
+                                    <h4>Browse Categories</h4>
+                                    <div class="category-filters">
+                                        <button class="category-filter active" data-category="animals">
+                                            <i class="fas fa-paw"></i> Animals
+                                        </button>
+                                        <button class="category-filter" data-category="nature">
+                                            <i class="fas fa-tree"></i> Nature
+                                        </button>
+                                        <button class="category-filter" data-category="space">
+                                            <i class="fas fa-rocket"></i> Space
+                                        </button>
+                                        <button class="category-filter" data-category="art">
+                                            <i class="fas fa-palette"></i> Art
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="gallery-images">
+                                    <div class="images-grid" id="gallery-images">
+                                        <div class="gallery-placeholder">
+                                            <i class="fas fa-images"></i>
+                                            <h3>Sample Images</h3>
+                                            <p>Browse through different categories to see sample images</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Story Section -->
+            <section id="story-section" class="content-section">
+                <div class="section-header">
+                    <h2>Story Maker</h2>
+                    <p>Create amazing stories with AI assistance</p>
+                </div>
+                
+                <div class="section-content">
+                    <div class="story-container">
+                        <div class="story-templates">
+                            <h3>Choose a Story Template</h3>
+                            <div class="templates-grid">
+                                <div class="template-card" data-genre="adventure">
+                                    <h4>Adventure Story</h4>
+                                    <p>Write an exciting adventure story about a brave hero on a quest.</p>
+                                    <button class="btn-secondary use-template">Use This Template</button>
+                                </div>
+                                <div class="template-card" data-genre="mystery">
+                                    <h4>Mystery Story</h4>
+                                    <p>Create a mysterious story about a detective solving a strange case.</p>
+                                    <button class="btn-secondary use-template">Use This Template</button>
+                                </div>
+                                <div class="template-card" data-genre="scifi">
+                                    <h4>Science Fiction</h4>
+                                    <p>Write a science fiction story set in the future with amazing technology.</p>
+                                    <button class="btn-secondary use-template">Use This Template</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="story-creator hidden">
+                            <div class="creator-header">
+                                <h3 id="story-title">Create Your Story</h3>
+                                <button class="btn-secondary" id="back-to-templates">
+                                    <i class="fas fa-arrow-left"></i> Back
+                                </button>
+                            </div>
+                            
+                            <div class="story-input">
+                                <textarea id="story-prompt" placeholder="Describe your story or use the template..." rows="4"></textarea>
+                                <button class="btn-primary" id="generate-story">
+                                    <i class="fas fa-magic"></i> Generate Story
+                                </button>
+                            </div>
+                            
+                            <div class="story-output hidden">
+                                <div class="generated-story">
+                                    <h4>Your Generated Story</h4>
+                                    <div class="story-content" id="story-content"></div>
+                                    <div class="story-actions">
+                                        <button class="btn-secondary" id="regenerate-story">
+                                            <i class="fas fa-sync"></i> Regenerate
+                                        </button>
+                                        <button class="btn-primary" id="save-story">
+                                            <i class="fas fa-save"></i> Save Story
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Fun Facts Section -->
+            <section id="funfacts-section" class="content-section">
+                <div class="section-header">
+                    <h2>Fun Facts</h2>
+                    <p>Discover amazing facts from around the world!</p>
+                </div>
+                
+                <div class="section-content">
+                    <div class="funfacts-container">
+                        <div class="facts-categories">
+                            <h3>Choose a Category</h3>
+                            <div class="category-buttons">
+                                <button class="fact-category-btn active" data-category="random">
+                                    <i class="fas fa-random"></i> Random
+                                </button>
+                                <button class="fact-category-btn" data-category="math">
+                                    <i class="fas fa-calculator"></i> Math
+                                </button>
+                                <button class="fact-category-btn" data-category="science">
+                                    <i class="fas fa-flask"></i> Science
+                                </button>
+                                <button class="fact-category-btn" data-category="animals">
+                                    <i class="fas fa-paw"></i> Animals
+                                </button>
+                                <button class="fact-category-btn" data-category="space">
+                                    <i class="fas fa-rocket"></i> Space
+                                </button>
+                                <button class="fact-category-btn" data-category="history">
+                                    <i class="fas fa-landmark"></i> History
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="fact-display">
+                            <div class="fact-card">
+                                <div class="fact-icon">
+                                    <i class="fas fa-lightbulb"></i>
+                                </div>
+                                <div class="fact-content">
+                                    <h3 id="fact-category-name">Did You Know?</h3>
+                                    <p id="fact-text">Click a category to see a fun fact!</p>
+                                </div>
+                                <div class="fact-actions">
+                                    <button id="new-fact" class="btn-primary">
+                                        <i class="fas fa-sync"></i> New Fact
+                                    </button>
+                                    <button id="save-fact" class="btn-secondary">
+                                        <i class="fas fa-bookmark"></i> Save
+                                    </button>
+                                    <button id="share-fact" class="btn-secondary">
+                                        <i class="fas fa-share"></i> Share
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="saved-facts">
+                            <h3>Saved Facts</h3>
+                            <div class="saved-facts-list" id="saved-facts-list">
+                                <div class="no-facts">
+                                    <i class="fas fa-bookmark"></i>
+                                    <p>No saved facts yet. Start exploring!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- News Section -->
+            <section id="news-section" class="content-section">
+                <div class="section-header">
+                    <h2>News Hub</h2>
+                    <p>Stay updated with educational news and discoveries</p>
+                </div>
+                
+                <div class="section-content">
+                    <div class="news-container">
+                        <div class="news-categories">
+                            <h3>News Categories</h3>
+                            <div class="category-tabs">
+                                <button class="news-tab active" data-category="education">
+                                    <i class="fas fa-graduation-cap"></i> Education
+                                </button>
+                                <button class="news-tab" data-category="technology">
+                                    <i class="fas fa-laptop-code"></i> Technology
+                                </button>
+                                <button class="news-tab" data-category="science">
+                                    <i class="fas fa-atom"></i> Science
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="news-feed">
+                            <div class="news-controls">
+                                <div class="refresh-controls">
+                                    <button id="refresh-news" class="btn-secondary">
+                                        <i class="fas fa-sync"></i> Refresh
+                                    </button>
+                                    <span class="last-updated">Last updated: Just now</span>
+                                </div>
+                                <div class="view-controls">
+                                    <button class="view-btn active" data-view="grid">
+                                        <i class="fas fa-th"></i>
+                                    </button>
+                                    <button class="view-btn" data-view="list">
+                                        <i class="fas fa-list"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="news-grid" id="news-grid">
+                                <div class="loading-news">
+                                    <div class="loading-dots">
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                    </div>
+                                    <p>Loading educational news...</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="news-sources">
+                            <h3>Trusted Sources</h3>
+                            <div class="sources-list">
+                                <span class="source-tag">Education News</span>
+                                <span class="source-tag">Student Achievements</span>
+                                <span class="source-tag">Learning Tips</span>
+                                <span class="source-tag">Tech Innovations</span>
+                                <span class="source-tag">Digital Learning</span>
+                                <span class="source-tag">Science Discoveries</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Quiz Section -->
+            <section id="quiz-section" class="content-section">
+                <div class="section-header">
+                    <h2>Random Quiz</h2>
+                    <p>Test your knowledge across different subjects!</p>
+                </div>
+                
+                <div class="section-content">
+                    <div class="quiz-container">
+                        <div class="quiz-categories">
+                            <h3>Choose a Category</h3>
+                            <div class="category-grid">
+                                <div class="category-card" data-category="math" style="border-color: #e74c3c">
+                                    <div class="category-icon" style="background: #e74c3c">
+                                        <i class="fas fa-calculator"></i>
+                                    </div>
+                                    <h4>Mathematics</h4>
+                                    <p>2 questions</p>
+                                </div>
+                                <div class="category-card" data-category="science" style="border-color: #3498db">
+                                    <div class="category-icon" style="background: #3498db">
+                                        <i class="fas fa-flask"></i>
+                                    </div>
+                                    <h4>Science</h4>
+                                    <p>2 questions</p>
+                                </div>
+                                <div class="category-card" data-category="history" style="border-color: #e67e22">
+                                    <div class="category-icon" style="background: #e67e22">
+                                        <i class="fas fa-monument"></i>
+                                    </div>
+                                    <h4>History</h4>
+                                    <p>1 question</p>
+                                </div>
+                                <div class="category-card" data-category="geography" style="border-color: #27ae60">
+                                    <div class="category-icon" style="background: #27ae60">
+                                        <i class="fas fa-globe-americas"></i>
+                                    </div>
+                                    <h4>Geography</h4>
+                                    <p>1 question</p>
+                                </div>
+                                <div class="category-card" data-category="english" style="border-color: #9b59b6">
+                                    <div class="category-icon" style="background: #9b59b6">
+                                        <i class="fas fa-book"></i>
+                                    </div>
+                                    <h4>English</h4>
+                                    <p>0 questions</p>
+                                </div>
+                                <div class="category-card" data-category="general" style="border-color: #34495e">
+                                    <div class="category-icon" style="background: #34495e">
+                                        <i class="fas fa-brain"></i>
+                                    </div>
+                                    <h4>General Knowledge</h4>
+                                    <p>1 question</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="quiz-game hidden">
+                            <div class="quiz-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="quiz-progress"></div>
+                                </div>
+                                <div class="progress-text">
+                                    Question <span id="current-question">1</span> of <span id="total-questions">5</span>
+                                </div>
+                            </div>
+                            
+                            <div class="question-container">
+                                <h3 id="question-text"></h3>
+                                <div class="options-grid" id="options-container"></div>
+                            </div>
+                            
+                            <div class="quiz-actions">
+                                <button id="next-question" class="btn-primary hidden">Next Question</button>
+                            </div>
+                        </div>
+                        
+                        <div class="quiz-results hidden">
+                            <div class="results-card">
+                                <div class="results-icon">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <h3>Quiz Complete!</h3>
+                                <div class="score-display">
+                                    You scored <span id="final-score">0</span> out of <span id="total-score">5</span>
+                                </div>
+                                <p id="results-message"></p>
+                                <div class="results-actions">
+                                    <button id="restart-quiz" class="btn-secondary">Try Again</button>
+                                    <button id="new-quiz" class="btn-primary">New Quiz</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Settings Section -->
+            <section id="settings-section" class="content-section">
+                <div class="section-header">
+                    <h2>Settings</h2>
+                    <p>Customize your EduAI experience</p>
+                </div>
+                
+                <div class="section-content">
+                    <div class="settings-container">
+                        <div class="settings-categories">
+                            <div class="settings-category active" data-category="general">
+                                <i class="fas fa-cog"></i>
+                                <span>General</span>
+                            </div>
+                            <div class="settings-category" data-category="appearance">
+                                <i class="fas fa-palette"></i>
+                                <span>Appearance</span>
+                            </div>
+                            <div class="settings-category" data-category="privacy">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Privacy</span>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-content">
+                            <!-- General Settings -->
+                            <div class="settings-panel active" id="general-settings">
+                                <h3>General Settings</h3>
+                                
+                                <div class="setting-item">
+                                    <label for="voice-enabled">
+                                        <input type="checkbox" id="voice-enabled" checked>
+                                        Enable Voice Features
+                                    </label>
+                                    <p class="setting-description">Allow speech recognition and text-to-speech</p>
+                                </div>
+                                
+                                <div class="setting-item">
+                                    <label for="auto-save">
+                                        <input type="checkbox" id="auto-save" checked>
+                                        Auto-save Progress
+                                    </label>
+                                    <p class="setting-description">Automatically save your work and progress</p>
+                                </div>
+                                
+                                <div class="setting-item">
+                                    <label for="notifications">
+                                        <input type="checkbox" id="notifications" checked>
+                                        Enable Notifications
+                                    </label>
+                                    <p class="setting-description">Show achievement and reminder notifications</p>
+                                </div>
+                                
+                                <div class="setting-item">
+                                    <label for="language">Language</label>
+                                    <select id="language">
+                                        <option value="en">English</option>
+                                        <option value="es">Spanish</option>
+                                        <option value="fr">French</option>
+                                        <option value="de">German</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <!-- Appearance Settings -->
+                            <div class="settings-panel" id="appearance-settings">
+                                <h3>Appearance Settings</h3>
+                                
+                                <div class="setting-item">
+                                    <label for="theme-mode">Theme Mode</label>
+                                    <select id="theme-mode">
+                                        <option value="auto">Auto (System)</option>
+                                        <option value="light">Light</option>
+                                        <option value="dark">Dark</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="setting-item">
+                                    <label for="font-size">Font Size</label>
+                                    <select id="font-size">
+                                        <option value="small">Small</option>
+                                        <option value="medium" selected>Medium</option>
+                                        <option value="large">Large</option>
+                                        <option value="xlarge">Extra Large</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="setting-item">
+                                    <label for="animations">
+                                        <input type="checkbox" id="animations" checked>
+                                        Enable Animations
+                                    </label>
+                                    <p class="setting-description">Show transitions and animations throughout the app</p>
+                                </div>
+                                
+                                <div class="setting-item">
+                                    <label for="reduce-motion">
+                                        <input type="checkbox" id="reduce-motion">
+                                        Reduce Motion
+                                    </label>
+                                    <p class="setting-description">Minimize animations for accessibility</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Privacy Settings -->
+                            <div class="settings-panel" id="privacy-settings">
+                                <h3>Privacy Settings</h3>
+                                
+                                <div class="setting-item">
+                                    <label for="data-collection">
+                                        <input type="checkbox" id="data-collection">
+                                        Allow Data Collection
+                                    </label>
+                                    <p class="setting-description">Help improve EduAI by sharing anonymous usage data</p>
+                                </div>
+                                
+                                <div class="setting-item">
+                                    <label for="clear-data">Clear All Data</label>
+                                    <button class="btn-secondary" id="clear-data">
+                                        <i class="fas fa-trash"></i> Clear Data
+                                    </button>
+                                    <p class="setting-description">Permanently delete all your data from this device</p>
+                                </div>
+                                
+                                <div class="setting-item">
+                                    <label for="export-data">Export Your Data</label>
+                                    <button class="btn-secondary" id="export-data">
+                                        <i class="fas fa-download"></i> Export Data
+                                    </button>
+                                    <p class="setting-description">Download a copy of all your data</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Login Modal (shown when not authenticated) -->
+    <div id="auth-modal" class="auth-modal">
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="eduai-logo">
+                    <i class="fas fa-robot"></i>
+                    <h1>EduAI</h1>
+                </div>
+                <p>Your AI Learning Companion</p>
+            </div>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Login</button>
+                <button class="auth-tab" data-tab="signup">Sign Up</button>
+            </div>
+            
+            <form id="login-form" class="auth-form active">
+                <div class="form-group">
+                    <label for="login-username">Username or Email</label>
+                    <input type="text" id="login-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="auth-btn">Login</button>
+            </form>
+            
+            <form id="signup-form" class="auth-form">
+                <div class="form-group">
+                    <label for="signup-username">Username</label>
+                    <input type="text" id="signup-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-age">Age</label>
+                    <input type="number" id="signup-age" min="4" max="18" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" required>
+                </div>
+                <button type="submit" class="auth-btn">Create Account</button>
+            </form>
+            
+            <div class="auth-footer">
+                <p>By continuing, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Theme Selector Modal -->
+    <div id="theme-modal" class="theme-modal">
+        <div class="theme-modal-content">
+            <div class="theme-modal-header">
+                <h2>Choose Your Theme</h2>
+                <button id="close-theme-modal" class="close-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="theme-categories">
+                <button class="category-btn active" data-category="global">Available Themes</button>
+            </div>
+            <div class="themes-grid">
+                <!-- Global themes -->
+                <div class="theme-category active" id="global-themes">
+                    <div class="theme-card" data-theme="classic">
+                        <div class="theme-preview classic-theme">
+                            <div class="color-strip"></div>
+                        </div>
+                        <h3>Classic</h3>
+                    </div>
+                    <div class="theme-card" data-theme="galaxy">
+                        <div class="theme-preview galaxy-theme">
+                            <div class="color-strip"></div>
+                        </div>
+                        <h3>Galaxy</h3>
+                    </div>
+                    <div class="theme-card" data-theme="nature">
+                        <div class="theme-preview nature-theme">
+                            <div class="color-strip"></div>
+                        </div>
+                        <h3>Nature</h3>
+                    </div>
+                    <div class="theme-card" data-theme="neon">
+                        <div class="theme-preview neon-theme">
+                            <div class="color-strip"></div>
+                        </div>
+                        <h3>Neon</h3>
+                    </div>
+                </div>
+                
+                <!-- Subject themes -->
+                <div class="theme-category" id="subject-themes">
+                    <div class="theme-card" data-theme="math">
+                        <div class="theme-preview math-theme">
+                            <div class="color-strip"></div>
+                        </div>
+                        <h3>Math</h3>
+                    </div>
+                    <div class="theme-card" data-theme="science">
+                        <div class="theme-preview science-theme">
+                            <div class="color-strip"></div>
+                        </div>
+                        <h3>Science</h3>
+                    </div>
+                    <div class="theme-card" data-theme="english">
+                        <div class="theme-preview english-theme">
+                            <div class="color-strip"></div>
+                        </div>
+                        <h3>English</h3>
+                    </div>
+                    <div class="theme-card" data-theme="history">
+                        <div class="theme-preview history-theme">
+                            <div class="color-strip"></div>
+                        </div>
+                        <h3>History</h3>
+                    </div>
+                    <div class="theme-card" data-theme="geography">
+                        <div class="theme-preview geography-theme">
+                            <div class="color-strip"></div>
+                        </div>
+                        <h3>Geography</h3>
+                    </div>
+                    <div class="theme-card" data-theme="biology">
+                        <div class="theme-preview biology-theme">
+                            <div class="color-strip"></div>
+                        </div>
+                        <h3>Biology</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/storage.js"></script>
+    <script type="module" src="js/ui.js"></script>
+    <script type="module" src="js/ui-helpers.js"></script>
+    <script type="module" src="js/themes.js"></script>
+    <script type="module" src="js/chat.js"></script>
+    <script type="module" src="js/quiz.js"></script>
+    <script type="module" src="js/todo.js"></script>
+    <script type="module" src="js/drawing.js"></script>
+    <script type="module" src="js/story.js"></script>
+    <script type="module" src="js/funfacts.js"></script>
+    <script type="module" src="js/news.js"></script>
+    <script type="module" src="js/imagegen.js"></script>
+    <script type="module" src="js/voice.js"></script>
+    <script type="module" src="js/settings.js"></script>
+    <script type="module" src="js/api-config.js"></script>
+    <script type="module" src="js/api-service.js"></script>
+
+
+</body>
+</html>
